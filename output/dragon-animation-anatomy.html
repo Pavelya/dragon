@@ -1,0 +1,132 @@
+<div id="hoard-motion-anatomy">
+  <style>
+    #hoard-motion-anatomy { --edge: color-mix(in srgb,var(--foreground) 45%,var(--background)); --rule: color-mix(in srgb,var(--foreground) 18%,var(--background)); display: grid; gap: calc(var(--font-size-base) * .75); }
+    #hoard-motion-anatomy .stage { display:block; width:100%; height:285px; }
+    #hoard-motion-anatomy .stage path, #hoard-motion-anatomy .stage ellipse, #hoard-motion-anatomy .stage rect { vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+    #hoard-motion-anatomy .part { fill:color-mix(in srgb,var(--foreground) 10%,var(--background)); stroke:var(--edge); stroke-width:1.2; }
+    #hoard-motion-anatomy .near { fill:color-mix(in srgb,var(--foreground) 5%,var(--background)); }
+    #hoard-motion-anatomy .far { fill:color-mix(in srgb,var(--foreground) 20%,var(--background)); }
+    #hoard-motion-anatomy .scene-line { fill:none; stroke:var(--rule); stroke-width:1; }
+    #hoard-motion-anatomy .joint { fill:var(--background); stroke:var(--foreground); stroke-width:1; }
+    #hoard-motion-anatomy .legend { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base) * .8); }
+  </style>
+  <div class="text-small text-muted">Assembly schematic · placeholder shapes</div>
+  <div class="viz-controls">
+    <button class="btn" type="button" data-action="parts" aria-pressed="false">Show parts</button>
+    <button class="btn btn-primary" type="button" data-action="puff">Play puff</button>
+  </div>
+  <svg class="stage" role="img" aria-labelledby="hoard-diagram-title hoard-diagram-description">
+    <title id="hoard-diagram-title">Reusable parts of a side-facing dragon in a static room</title>
+    <desc id="hoard-diagram-description">A fixed camera shows scenery, a dragon assembled from overlapping body parts, and a chest. Show parts separates the pieces. Play puff animates a preparation, breath, and settling motion.</desc>
+    <g data-layer="scenery">
+      <path data-draw="wall" class="scene-line"></path>
+      <path data-draw="floor" class="scene-line"></path>
+      <path data-draw="window" class="scene-line"></path>
+    </g>
+    <g data-draw="chest">
+      <rect x="-23" y="-30" width="46" height="30" rx="3" class="part far"></rect>
+      <path d="M-23-30Q-23-48 0-48Q23-48 23-30Z" class="part near"></path>
+      <rect x="-4" y="-33" width="8" height="10" rx="2" class="part near"></rect>
+    </g>
+    <ellipse data-draw="shadow" rx="67" ry="6" fill="var(--foreground)" opacity=".1"></ellipse>
+    <g data-draw="actor">
+      <g data-part="tail"><path d="M-25-57C-55-39-85-35-103-69C-110-32-66-13-24-35Z" class="part far"></path></g>
+      <g data-part="back-leg"><path d="M-24-34Q-43-31-36-8L-39-1H-13Q-10-10-20-15L-7-31Z" class="part far"></path></g>
+      <g data-part="back-arm"><path d="M20-64Q47-58 41-39Q37-30 27-35L15-54Z" class="part far"></path></g>
+      <g data-part="body"><ellipse cx="0" cy="-50" rx="38" ry="43" class="part"></ellipse><path d="M20-77Q39-46 17-24" class="scene-line"></path></g>
+      <g data-part="neck"><path d="M9-68Q10-95 30-102L51-82L28-57Z" class="part near"></path></g>
+      <g data-part="head">
+        <path d="M23-107L17-123L35-118M45-120L52-133L57-115" class="part far"></path>
+        <path d="M17-101Q12-129 43-126Q72-126 73-98L88-92Q96-76 75-73L35-76Q20-81 17-101Z" class="part near"></path>
+        <g data-part="face"><ellipse cx="54" cy="-105" rx="7" ry="10" fill="var(--background)" stroke="var(--edge)" stroke-width="1"></ellipse><ellipse cx="57" cy="-104" rx="2.5" ry="5" fill="var(--foreground)"></ellipse><ellipse cx="80" cy="-88" rx="2" ry="1.5" fill="var(--foreground)"></ellipse><path data-draw="mouth" d="M65-80Q76-77 86-81" fill="none" stroke="var(--foreground)" stroke-width="1.2" stroke-linecap="round"></path></g>
+      </g>
+      <g data-part="front-leg"><path d="M4-32Q-8-25 1-10L-2-1H27Q30-10 15-12L24-29Z" class="part near"></path></g>
+      <g data-part="wing"><path d="M-8-62Q-44-66-49-108Q-16-110-4-78L7-63L-6-68Z" class="part far"></path><path d="M-8-65L-39-101M-17-79L-37-79" class="scene-line"></path></g>
+      <g data-part="front-arm"><path d="M17-65Q31-71 37-54L42-36Q37-28 29-35L20-49Z" class="part near"></path></g>
+      <g data-draw="joints" fill="none" stroke="var(--foreground)" stroke-width="1" opacity="0">
+        <path d="M0-51L29-89L45-103M0-51L-28-67L-42-92M0-51L-24-44L-66-44M0-51L8-26L10-6M0-51L24-56L35-37"></path>
+        <circle cx="0" cy="-51" r="3" class="joint"></circle><circle cx="29" cy="-89" r="3" class="joint"></circle><circle cx="-28" cy="-67" r="3" class="joint"></circle><circle cx="8" cy="-26" r="3" class="joint"></circle>
+      </g>
+      <g data-draw="puff" opacity="0" fill="none" stroke="var(--foreground)" stroke-width="1.4" stroke-linecap="round">
+        <path d="M96-85Q119-96 132-85Q138-75 125-73M103-72Q130-67 145-75M105-95Q118-110 133-103"></path>
+      </g>
+    </g>
+  </svg>
+  <div class="text-small" data-status aria-live="polite">Assembled · same parts reused in every level</div>
+  <div class="legend text-small text-muted"><span>Scenery: static</span><span>Character: rigged parts</span><span>Breath: separate effect</span></div>
+  <script>
+  (() => {
+    const root = document.getElementById('hoard-motion-anatomy');
+    const svg = root.querySelector('.stage');
+    const get = name => root.querySelector('[data-draw="' + name + '"]');
+    const parts = Object.fromEntries([...root.querySelectorAll('[data-part]')].map(el => [el.dataset.part, el]));
+    const partsButton = root.querySelector('[data-action="parts"]');
+    const puffButton = root.querySelector('[data-action="puff"]');
+    const status = root.querySelector('[data-status]');
+    const stored = window.openai && window.openai.widgetState;
+    let exploded = !!(stored && stored.modelContent && stored.modelContent.showParts);
+    let width = 736, frame = 0, active = false;
+    const offsets = {'tail':[-33,0],'back-leg':[-28,23],'back-arm':[36,2],'body':[0,0],'neck':[18,-25],'head':[37,-39],'face':[0,0],'front-leg':[12,25],'wing':[-36,-30],'front-arm':[35,17]};
+    function save() {
+      if (window.openai && window.openai.setWidgetState) window.openai.setWidgetState({modelContent:{showParts:exploded},privateContent:null}).catch(() => {});
+    }
+    function pose(anticipation=0, breath=0, settle=0) {
+      for (const [name, el] of Object.entries(parts)) {
+        const [x,y] = exploded ? offsets[name] : [0,0];
+        el.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+      }
+      if (!exploded) {
+        parts.head.setAttribute('transform', 'translate(' + (-4*anticipation+4*breath) + ' ' + (3*anticipation) + ') rotate(' + (6*anticipation-4*breath) + ' 29 -89)');
+        parts.neck.setAttribute('transform', 'rotate(' + (3*anticipation-2*breath) + ' 8 -67)');
+        parts.wing.setAttribute('transform', 'rotate(' + (-8*anticipation+5*breath+4*settle) + ' -8 -63)');
+        parts.tail.setAttribute('transform', 'rotate(' + (3*anticipation-7*breath+5*settle) + ' -25 -48)');
+        parts['front-arm'].setAttribute('transform', 'rotate(' + (-4*anticipation+5*breath) + ' 20 -61)');
+      }
+      get('joints').setAttribute('opacity', exploded ? '.75' : '0');
+      get('puff').setAttribute('opacity', String(breath));
+      get('puff').setAttribute('transform', 'translate(' + (16*breath) + ' 0)');
+    }
+    function update() {
+      pose();
+      partsButton.setAttribute('aria-pressed',String(exploded));
+      partsButton.textContent = exploded ? 'Assemble parts' : 'Show parts';
+      status.textContent = exploded ? 'Separated pieces · overlaps hide the joints when assembled' : 'Assembled · same parts reused in every level';
+      puffButton.disabled = exploded || active;
+    }
+    function layout() {
+      width = Math.max(280,Math.round(root.getBoundingClientRect().width || 736));
+      svg.setAttribute('viewBox','0 0 ' + width + ' 285');
+      const scale = Math.min(1.13,(width-45)/330);
+      const center = width < 440 ? width*.40 : width*.43;
+      get('actor').setAttribute('transform','translate(' + center + ' 235) scale(' + scale + ')');
+      get('shadow').setAttribute('cx',String(center)); get('shadow').setAttribute('cy','239');
+      get('chest').setAttribute('transform','translate(' + (width-45) + ' 235) scale(' + Math.min(1,width/460) + ')');
+      get('floor').setAttribute('d','M12 241H' + (width-12) + 'M12 246H' + (width-12));
+      get('wall').setAttribute('d','M20 220V45H' + (width-20) + 'V220M20 99H' + (width-20) + 'M20 160H' + (width-20));
+      const windowX = width*.76;
+      get('window').setAttribute('d','M' + (windowX-20) + ' 93V65Q' + windowX + ' 36 ' + (windowX+20) + ' 65V93ZM' + windowX + ' 47V93M' + (windowX-20) + ' 73H' + (windowX+20));
+    }
+    partsButton.addEventListener('click',() => { cancelAnimationFrame(frame); active=false; exploded=!exploded; update(); save(); });
+    puffButton.addEventListener('click',() => {
+      if (active || exploded) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { pose(0,1,0); status.textContent='Puff pose · reduced motion'; return; }
+      active=true; puffButton.disabled=true; status.textContent='Prepare → puff → settle';
+      const start=performance.now();
+      const pulse=(t,a,b,c) => t<a || t>c ? 0 : t<b ? (t-a)/(b-a) : (c-t)/(c-b);
+      function tick(now) {
+        const t=(now-start)/1000;
+        pose(pulse(t,0,.4,.7),pulse(t,.45,.68,1.05),pulse(t,.88,1.12,1.6));
+        if(t<1.6) frame=requestAnimationFrame(tick);
+        else { active=false; update(); status.textContent='Settled · head, wings and tail have different timing'; }
+      }
+      frame=requestAnimationFrame(tick);
+    });
+    window.addEventListener('openai:set_globals',event => {
+      const next = event.detail && event.detail.globals && event.detail.globals.widgetState;
+      if(next && next.modelContent && typeof next.modelContent.showParts==='boolean') { exploded=next.modelContent.showParts; update(); }
+    });
+    if(typeof ResizeObserver!=='undefined') new ResizeObserver(layout).observe(root);
+    layout(); update();
+  })();
+  </script>
+</div>
