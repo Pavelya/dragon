@@ -6,6 +6,8 @@ Design and production documentation for an Android puzzle adventure made by one 
 
 ## Start here
 
+Open the **[First Coins task tracker](docs/poc-tasks.md)** to see every POC task, who does what and how to verify it. In this repository, ask an agent to **“Work on task T01”** or **“Work on the next task”**. The [agent instructions](AGENTS.md) explain how to load context and leave a handoff. To check the queue yourself, run `python3 tools/tasks.py next`.
+
 1. Read [Vision and scope](docs/vision-and-scope.md) for the product promise and boundaries.
 2. Read [Decisions and open questions](docs/decisions-and-open-questions.md) to distinguish confirmed direction from the working design and unresolved choices.
 3. Use the subject documents below when designing or implementing that part of the game.
@@ -30,6 +32,7 @@ Each subject has one authoritative document. Other documents link to that owner 
 | [Audio](docs/audio.md) | Musical direction, sound cues, looping, synchronization and sound-off readability |
 | [Tools and workflow](docs/tools-and-workflow.md) | Tool responsibilities, AI-assisted production, asset provenance and working practices |
 | [Production plan](docs/production-plan.md) | Milestones, scope estimates, dependencies, playtesting and release preparation |
+| [First Coins task tracker](docs/poc-tasks.md) | POC execution order, AI and human responsibilities, task status and evidence |
 | [Decisions and open questions](docs/decisions-and-open-questions.md) | Decision status, unresolved choices and change control |
 | [Research and sources](docs/research-and-sources.md) | Comparable games, parked alternatives, dated external facts and primary-source links |
 

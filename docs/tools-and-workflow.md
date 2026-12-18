@@ -6,7 +6,7 @@ Dated licensing, platform requirements, and supporting links live in [Research a
 
 ## Available accounts and production constraints
 
-The developer has reported access to Suno Pro, a Google developer account, and an “OpenAI Pro” account. Account type, plan entitlements, API balances, and Play production-access status have not been inspected. This plan does not require purchasing another subscription for the prototype.
+The developer has reported access to Suno Pro, a Google developer account, and ChatGPT Plus. Account type, plan entitlements, API balances, and Play production-access status have not been inspected. This plan does not require purchasing another subscription for the prototype.
 
 The team is one developer assisted by AI. Tools should preserve editable sources and make revision practical. AI-generated output enters the same review process as other work; generation alone does not establish visual consistency, animation readiness, correctness, or permission to ship an asset.
 
